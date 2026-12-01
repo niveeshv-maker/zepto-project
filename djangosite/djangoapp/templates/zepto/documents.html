@@ -1,0 +1,28 @@
+{% extends 'zepto/base.html' %}
+{% block title %}Documents - Zepto{% endblock %}
+{% block heading %}Documents{% endblock %}
+
+{% block content %}
+<section class="content-box">
+    {% if can_manage_products %}
+        <p><a class="btn" href="{% url 'document_upload' %}">+ Upload Document</a></p>
+    {% endif %}
+    <table>
+        <tr><th>Title</th><th>File</th><th>Size</th><th>Uploaded</th><th>Actions</th></tr>
+        {% for d in documents %}
+        <tr>
+            <td>{{ d.title }}</td>
+            <td>{{ d.filename }}</td>
+            <td>{% if d.size_kb is not None %}{{ d.size_kb }} KB{% else %}-{% endif %}</td>
+            <td>{{ d.uploaded_at|date:"d M Y" }}{% if d.uploaded_by %} by {{ d.uploaded_by.username }}{% endif %}</td>
+            <td>
+                <a class="btn small" href="{% url 'document_download' d.pk %}">Download</a>
+                {% if is_admin %}<a class="btn small danger" href="{% url 'document_delete' d.pk %}">Delete</a>{% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">No documents uploaded yet.</td></tr>
+        {% endfor %}
+    </table>
+</section>
+{% endblock %}

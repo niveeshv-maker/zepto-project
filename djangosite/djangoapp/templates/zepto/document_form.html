@@ -1,0 +1,15 @@
+{% extends 'zepto/base.html' %}
+{% block title %}Upload Document - Zepto{% endblock %}
+{% block heading %}Upload Document{% endblock %}
+
+{% block content %}
+<section class="content-box">
+    <form method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+        {{ form.as_p }}
+        <p class="muted">Max 5 MB. Allowed: pdf, txt, csv, xlsx, docx, png, jpg.</p>
+        <button type="submit">Upload</button>
+        <a class="btn secondary" href="{% url 'documents' %}">Cancel</a>
+    </form>
+</section>
+{% endblock %}

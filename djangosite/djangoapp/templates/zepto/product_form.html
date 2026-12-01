@@ -1,0 +1,14 @@
+{% extends 'zepto/base.html' %}
+{% block title %}{{ title }} - Zepto{% endblock %}
+{% block heading %}{{ title }}{% endblock %}
+
+{% block content %}
+<section class="content-box">
+    <form method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save</button>
+        <a class="btn secondary" href="{% url 'products' %}">Cancel</a>
+    </form>
+</section>
+{% endblock %}

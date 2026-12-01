@@ -1,0 +1,65 @@
+{% extends 'zepto/base.html' %}
+{% block title %}Products - Zepto{% endblock %}
+{% block heading %}Products and Orders{% endblock %}
+
+{% block content %}
+
+<section class="content-box">
+    <h2>Search Products</h2>
+    <input type="text" id="searchInput" placeholder="Search products...">
+</section>
+
+<section class="content-box">
+    <h2>Grocery Categories</h2>
+    <p class="filters">
+        <a href="{% url 'products' %}" {% if not selected_category %}class="active"{% endif %}>All</a>
+        {% for c in categories %}
+            <a href="?category={{ c|urlencode }}" {% if c == selected_category %}class="active"{% endif %}>{{ c }}</a>
+        {% endfor %}
+    </p>
+       {% if last_category %}<p class="muted">Last time you browsed <a href="?category={{ last_category|urlencode }}">{{ last_category }}</a>.</p>{% endif %}
+</section>
+
+<section class="content-box">
+    <h2>Popular Products</h2>
+
+    {% if can_manage_products %}
+        <p><a class="btn" href="{% url 'product_create' %}">+ Add Product</a></p>
+    {% endif %}
+    <p><a class="btn secondary" href="{% url 'products_export_csv' %}">⬇ Download CSV</a></p>
+
+    <table>
+        <tr>
+            <th>Product</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Availability</th>
+            <th>Cart</th>
+            {% if can_manage_products %}<th>Actions</th>{% endif %}
+        </tr>
+        {% for p in products %}
+        <tr>
+            <td>{% if p.image %}<img class="thumb" src="{{ p.image.url }}" alt="">{% endif %}<a href="{% url 'product_detail' p.pk %}">{{ p.name }}</a></td>
+            <td>{{ p.category }}</td>
+            <td>₹{{ p.price|floatformat:"-2" }}{% if p.unit %}/{{ p.unit }}{% endif %}</td>
+            <td>{{ p.availability }}</td>
+            <td>{% if p.stock > 0 %}<button type="button" class="btn small add-to-cart" data-url="{% url 'cart_add' p.pk %}">Add to Cart</button>{% else %}-{% endif %}</td>
+            {% if can_manage_products %}
+            <td>
+                <a class="btn small" href="{% url 'product_update' p.pk %}">Edit</a>
+                {% if is_admin %}<a class="btn small danger" href="{% url 'product_delete' p.pk %}">Delete</a>{% endif %}
+            </td>
+            {% endif %}
+        </tr>
+        {% empty %}
+        <tr><td colspan="{% if can_manage_products %}6{% else %}5{% endif %}">No products found.</td></tr>
+        {% endfor %}
+    </table>
+</section>
+
+<article class="content-box">
+    <h2>Order Tracking</h2>
+    <p>Track your orders from <a href="{% url 'my_orders' %}">My Orders</a>.</p>
+</article>
+
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'zepto/base.html' %}
+{% block title %}My Profile - Zepto{% endblock %}
+{% block heading %}My Profile{% endblock %}
+
+{% block content %}
+<section class="content-box profile-card">
+    {% if profile.image %}
+        <img class="avatar-lg" src="{{ profile.image.url }}" alt="Profile picture of {{ user.username }}">
+    {% else %}
+        <div class="avatar-lg avatar-fallback">{{ user.username|slice:":1"|upper }}</div>
+    {% endif %}
+    <div>
+        <h2>{{ user.username }}</h2>
+        <p>{{ user.email }}</p>
+        <p>Role: <span class="role-badge role-{{ user_role }}">{{ user_role }}</span></p>
+    </div>
+</section>
+
+<section class="content-box">
+    <h2>{% if profile.image %}Change your picture{% else %}Upload a picture{% endif %}</h2>
+    <form method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+        {{ form.as_p }}
+        <p class="muted">JPG, PNG or WEBP, max 5 MB.</p>
+        <button type="submit">{% if profile.image %}Replace picture{% else %}Upload picture{% endif %}</button>
+    </form>
+</section>
+
+{% if profile.image %}
+<section class="content-box">
+    <h2>Remove your picture</h2>
+    <form method="post" action="{% url 'profile_image_remove' %}">
+        {% csrf_token %}
+        <button type="submit" class="danger" onclick="return confirm('Remove your profile picture?');">Remove picture</button>
+    </form>
+</section>
+{% endif %}
+{% endblock %}

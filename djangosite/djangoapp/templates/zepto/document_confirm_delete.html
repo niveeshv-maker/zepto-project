@@ -1,0 +1,14 @@
+{% extends 'zepto/base.html' %}
+{% block title %}Delete {{ document.title }} - Zepto{% endblock %}
+{% block heading %}Delete Document{% endblock %}
+
+{% block content %}
+<section class="content-box">
+    <p>Are you sure you want to delete <strong>{{ document.title }}</strong> ({{ document.filename }})? This cannot be undone.</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="danger">Yes, delete</button>
+        <a class="btn secondary" href="{% url 'documents' %}">Cancel</a>
+    </form>
+</section>
+{% endblock %}

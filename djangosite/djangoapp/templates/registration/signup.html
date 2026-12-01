@@ -1,0 +1,15 @@
+{% extends 'zepto/base.html' %}
+{% block title %}Sign Up - Zepto{% endblock %}
+{% block heading %}Create Account{% endblock %}
+
+{% block content %}
+<section class="content-box narrow">
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Sign Up</button>
+    </form>
+    <p class="muted">New accounts are created as Customers. An Admin can upgrade your role.</p>
+    <p>Already have an account? <a href="{% url 'login' %}">Login</a></p>
+</section>
+{% endblock %}

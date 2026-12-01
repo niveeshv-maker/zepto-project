@@ -1,0 +1,10 @@
+{% extends 'zepto/base.html' %}
+{% block title %}Access Denied - Zepto{% endblock %}
+{% block heading %}403 – Access Denied{% endblock %}
+
+{% block content %}
+<section class="content-box">
+    <p>Your role does not have permission to view this page.</p>
+    <p><a class="btn" href="{% url 'home' %}">Go Home</a></p>
+</section>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'zepto/base.html' %}
+{% block title %}Checkout - Zepto{% endblock %}
+{% block heading %}Checkout{% endblock %}
+
+{% block content %}
+<section class="content-box">
+    <h2>Order Summary</h2>
+    <ul>
+        {% for r in rows %}<li>{{ r.product.name }} × {{ r.quantity }}: ₹{{ r.subtotal|floatformat:"2" }}</li>{% endfor %}
+    </ul>
+    <h3>Total: ₹{{ total|floatformat:"2" }}</h3>
+</section>
+
+<section class="content-box">
+    <h2>Delivery Details</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn">Place Order</button>
+    </form>
+</section>
+{% endblock %}

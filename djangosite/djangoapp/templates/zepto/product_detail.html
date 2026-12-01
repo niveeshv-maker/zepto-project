@@ -1,0 +1,23 @@
+{% extends 'zepto/base.html' %}
+{% block title %}{{ product.name }} - Zepto{% endblock %}
+{% block heading %}{{ product.name }}{% endblock %}
+
+{% block content %}
+<section class="content-box">
+    {% if product.image %}<img class="product-image" src="{{ product.image.url }}" alt="{{ product.name }}">{% endif %}
+    <p><strong>Category:</strong> {{ product.category }}</p>
+    <p><strong>Price:</strong> ₹{{ product.price|floatformat:"-2" }}{% if product.unit %}/{{ product.unit }}{% endif %}</p>
+    <p><strong>Availability:</strong> {{ product.availability }} ({{ product.stock }} units)</p>
+    {% if product.description %}<p>{{ product.description }}</p>{% endif %}
+    <p class="muted">Added {{ product.created_at|date:"d M Y" }}{% if product.created_by %} by {{ product.created_by.username }}{% endif %}</p>
+    {% if product.stock > 0 %}<p><button type="button" class="btn add-to-cart" data-url="{% url 'cart_add' product.pk %}">Add to Cart</button></p>{% endif %}
+    <p><a class="btn" href="{% url 'products' %}">← Back to products</a></p>
+</section>
+
+{% if recent_products %}
+<section class="content-box">
+    <h2>Recently Viewed</h2>
+    <p>{% for p in recent_products %}<a href="{% url 'product_detail' p.pk %}">{{ p.name }}</a>{% if not forloop.last %} · {% endif %}{% endfor %}</p>
+</section>
+{% endif %}
+{% endblock %}

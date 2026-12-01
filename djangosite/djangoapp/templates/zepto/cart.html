@@ -1,0 +1,28 @@
+{% extends 'zepto/base.html' %}
+{% block title %}Cart - Zepto{% endblock %}
+{% block heading %}Your Cart{% endblock %}
+
+{% block content %}
+<section class="content-box">
+{% if rows %}
+    <table>
+        <tr><th>Product</th><th>Price</th><th>Quantity</th><th>Subtotal</th><th></th></tr>
+        {% for r in rows %}
+        <tr data-row="{{ r.product.pk }}">
+            <td>{{ r.product.name }}</td>
+            <td>₹{{ r.product.price|floatformat:"-2" }}</td>
+            <td><input type="number" class="qty-input" min="0" max="{{ r.product.stock }}" value="{{ r.quantity }}"
+                       data-url="{% url 'cart_update' r.product.pk %}"></td>
+            <td>₹<span class="line-total">{{ r.subtotal|floatformat:"2" }}</span></td>
+            <td><button type="button" class="btn small danger remove-item"
+                        data-url="{% url 'cart_update' r.product.pk %}">Remove</button></td>
+        </tr>
+        {% endfor %}
+    </table>
+    <h3>Total: ₹<span id="cartTotal">{{ total|floatformat:"2" }}</span></h3>
+    <a class="btn" href="{% url 'checkout' %}">Proceed to Checkout</a>
+{% else %}
+    <p>Your cart is empty. <a href="{% url 'products' %}">Browse products</a></p>
+{% endif %}
+</section>
+{% endblock %}

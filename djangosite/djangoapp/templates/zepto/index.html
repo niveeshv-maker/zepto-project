@@ -1,0 +1,71 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zepto Grocery Delivery Management System</title>
+    <link rel="stylesheet" href="{% static 'zepto/style.css' %}">
+</head>
+<body>
+
+<header id="main-header">
+    <h1>🛒 Zepto Grocery Delivery Management System</h1>
+    <p>Delivering Fresh Groceries to Your Doorstep in Minutes</p>
+</header>
+
+{% include 'zepto/_nav.html' %}
+
+<main>
+
+<section class="content-box">
+    <h2>About Zepto</h2>
+    <p>
+        Zepto is a quick-commerce platform that delivers groceries,
+        fruits, vegetables, dairy products and household essentials
+        in just a few minutes.
+    </p>
+</section>
+
+<article class="content-box">
+    <h2>Why Choose Zepto?</h2>
+    <ul>
+        <li>⚡ 10-Minute Delivery</li>
+        <li>🥛 Fresh Grocery Products</li>
+        <li>📱 Easy Mobile Ordering</li>
+        <li>🚚 Live Order Tracking</li>
+    </ul>
+</article>
+
+<aside class="content-box">
+    <h2>Special Offer</h2>
+
+    <p id="offerText">
+        Free delivery on orders above ₹499.
+    </p>
+
+    <button id="offerButton">Hide Offer</button>
+</aside>
+
+<figure class="content-box">
+    {% load static %}
+    <img src="{% static 'zepto/zepto.jpg' %}"
+     alt="Zepto Delivery Service"
+     class="main-image">
+
+
+    <figcaption>
+        Fresh groceries delivered to your doorstep.
+    </figcaption>
+</figure>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 Zepto Grocery Delivery Management System</p>
+</footer>
+
+<script src="{% static 'zepto/script.js' %}"></script>
+
+</body>
+</html>

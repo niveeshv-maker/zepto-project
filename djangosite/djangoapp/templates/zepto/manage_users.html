@@ -1,0 +1,45 @@
+{% extends 'zepto/base.html' %}
+{% block title %}Manage Users - Zepto{% endblock %}
+{% block heading %}Manage Users{% endblock %}
+
+{% block content %}
+<section class="content-box">
+    <h2>User Roles</h2>
+    <table>
+        <tr><th>Username</th><th>Picture</th><th>Email</th><th>Current Role</th><th>Change Role</th></tr>
+        {% for u in users %}
+        <tr>
+            <td>{{ u.username }}</td>
+            <td>
+                {% if u.profile.image %}
+                    <img class="avatar-sm" src="{{ u.profile.image.url }}" alt="">
+                    <form method="post" action="{% url 'admin_remove_profile_image' u.pk %}" class="inline-form">
+                        {% csrf_token %}
+                        <button type="submit" class="small danger" onclick="return confirm('Remove the picture of {{ u.username }}?');">Remove</button>
+                    </form>
+                {% else %}
+                    <span class="muted">No picture</span>
+                {% endif %}
+            </td>            
+            <td>{{ u.email }}</td>
+            <td>{% if u.is_superuser %}Admin (superuser){% else %}{{ u.profile.get_role_display }}{% endif %}</td>
+            <td>
+                {% if u == request.user %}
+                    <em>(you)</em>
+                {% else %}
+                <form method="post" action="{% url 'change_role' u.pk %}" class="inline-form">
+                    {% csrf_token %}
+                    <select name="role" class="role-select">
+                        <option value="customer" {% if u.profile.role == 'customer' %}selected{% endif %}>Customer</option>
+                        <option value="manager" {% if u.profile.role == 'manager' %}selected{% endif %}>Manager</option>
+                        <option value="admin" {% if u.profile.role == 'admin' %}selected{% endif %}>Admin</option>
+                    </select>
+                    <button type="submit" class="small">Update</button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</section>
+{% endblock %}

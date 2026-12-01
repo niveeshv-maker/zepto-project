@@ -1,0 +1,15 @@
+{% extends 'zepto/base.html' %}
+{% block title %}Login - Zepto{% endblock %}
+{% block heading %}Login{% endblock %}
+
+{% block content %}
+<section class="content-box narrow">
+    <form method="post" novalidate>
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}">
+        {{ form.as_p }}
+        <button type="submit">Login</button>
+    </form>
+    <p>New here? <a href="{% url 'signup' %}">Create an account</a></p>
+</section>
+{% endblock %}

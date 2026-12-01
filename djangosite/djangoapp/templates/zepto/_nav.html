@@ -1,0 +1,37 @@
+<nav class="navbar">
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'products' %}">Products</a>
+    <a href="{% url 'cart' %}">🛒 Cart (<span id="cartCount">{{ cart_count }}</span>)</a>
+    {% if user.is_authenticated %}<a href="{% url 'my_orders' %}">My Orders</a>{% endif %}
+    {% if can_manage_products %}<a href="{% url 'manage_orders' %}">Manage Orders</a>{% endif %}
+    <a href="{% url 'feedback' %}">Feedback</a>
+    {% if user.is_authenticated %}<a href="{% url 'documents' %}">Documents</a>{% endif %}
+    {% if is_admin %}<a href="{% url 'manage_users' %}">Manage Users</a><a href="{% url 'admin:index' %}">Administration</a>{% endif %}
+    {% if user.is_authenticated %}
+        <span class="nav-user">
+            <a href="{% url 'profile' %}" title="My Profile">
+                {% if user.profile.image %}
+                    <img class="avatar-sm" src="{{ user.profile.image.url }}" alt="">
+                {% else %}
+                    <span class="avatar-sm avatar-fallback">{{ user.username|slice:":1"|upper }}</span>
+                {% endif %}
+                {{ user.username }}
+            </a>
+            <span class="role-badge role-{{ user_role }}">{{ user_role }}</span>
+        </span>
+        <form method="post" action="{% url 'logout' %}" class="inline-form">
+            {% csrf_token %}
+            <button type="submit" class="link-button">Logout</button>
+        </form>
+    {% else %}
+        <a href="{% url 'login' %}">Login</a>
+        <a href="{% url 'signup' %}">Sign Up</a>
+    {% endif %}
+</nav>
+{% if messages %}
+<div class="messages">
+    {% for message in messages %}
+        <p class="message {{ message.tags }}">{{ message }}</p>
+    {% endfor %}
+</div>
+{% endif %}

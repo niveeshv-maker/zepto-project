@@ -1,0 +1,73 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Feedback</title>
+    <link rel="stylesheet" href="{% static 'zepto/style.css' %}">
+</head>
+<body>
+
+<header id="main-header">
+    <h1>Customer Feedback</h1>
+</header>
+
+{% include 'zepto/_nav.html' %}
+
+<main>
+
+<section class="content-box">
+
+    <h2>Feedback Form</h2>
+
+    <form id="feedback-form" method="post">
+        {% csrf_token %}
+
+        <label for="name">Name:</label>
+        {{ form.name }}
+        {{ form.name.errors }}
+
+        <label for="email">Email:</label>
+        {{ form.email }}
+        {{ form.email.errors }}
+
+        <label for="rating">Rating:</label>
+        {{ form.rating }}
+
+        <label for="comments">Comments:</label>
+        {{ form.comments }}
+
+        <p id="charCount">Characters: 0</p>
+
+        <button type="submit">Submit Feedback</button>
+
+        <p id="statusMessage"></p>
+    </form>
+
+</section>
+
+<section class="content-box">
+    <h2>Contact Us</h2>
+
+    <p>Email: support@zepto.com</p>
+
+    <p>
+        Website:
+        <a href="https://www.zeptonow.com"
+           target="_blank">
+            Zepto Official Website
+        </a>
+    </p>
+</section>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 Zepto Grocery Delivery Management System</p>
+</footer>
+
+<script src="{% static 'zepto/script.js' %}"></script>
+
+</body>
+</html>

@@ -1,0 +1,28 @@
+{% extends 'zepto/base.html' %}
+{% block title %}Manage Orders - Zepto{% endblock %}
+{% block heading %}Manage Orders{% endblock %}
+
+{% block content %}
+<section class="content-box">
+    <p class="filters">
+        <a href="{% url 'manage_orders' %}" {% if not selected_status %}class="active"{% endif %}>All</a>
+        {% for value, label in status_choices %}
+        <a href="?status={{ value }}" {% if value == selected_status %}class="active"{% endif %}>{{ label }}</a>
+        {% endfor %}
+    </p>
+    <table>
+        <tr><th>Order</th><th>Customer</th><th>Date</th><th>Total</th><th>Status</th></tr>
+        {% for o in orders %}
+        <tr>
+            <td><a href="{% url 'order_detail' o.pk %}">#{{ o.pk }}</a></td>
+            <td>{{ o.user.username }}</td>
+            <td>{{ o.created_at|date:"d M Y, H:i" }}</td>
+            <td>₹{{ o.total|floatformat:"2" }}</td>
+            <td>{{ o.get_status_display }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">No orders.</td></tr>
+        {% endfor %}
+    </table>
+</section>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends 'zepto/base.html' %}
+{% block title %}Order #{{ order.pk }} - Zepto{% endblock %}
+{% block heading %}Order #{{ order.pk }}{% endblock %}
+
+{% block content %}
+<section class="content-box">
+    <h2>Status: <span id="orderStatus">{{ order.get_status_display }}</span></h2>
+    <ol id="tracker" class="timeline" data-url="{% url 'order_status_api' order.pk %}">
+        {% for label, done in order.timeline %}<li class="{% if done %}done{% endif %}">{{ label }}</li>{% endfor %}
+    </ol>
+    {% if can_manage_products %}
+    <form method="post" action="{% url 'order_update_status' order.pk %}">
+        {% csrf_token %}
+        <select name="status">
+            {% for value, label in status_choices %}
+            <option value="{{ value }}" {% if value == order.status %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="btn small">Update status</button>
+    </form>
+    {% endif %}
+</section>
+
+<section class="content-box">
+    <h2>Items</h2>
+    <table>
+        <tr><th>Product</th><th>Price</th><th>Qty</th><th>Subtotal</th></tr>
+        {% for i in items %}
+        <tr>
+            <td>{{ i.product_name }}</td>
+            <td>₹{{ i.price|floatformat:"-2" }}</td>
+            <td>{{ i.quantity }}</td>
+            <td>₹{{ i.subtotal|floatformat:"2" }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <h3>Total: ₹{{ order.total|floatformat:"2" }}</h3>
+    <p><strong>Deliver to:</strong> {{ order.full_name }}, {{ order.phone }}<br>{{ order.address|linebreaksbr }}</p>
+    {% if order.payment %}
+    <p><strong>Payment:</strong> {{ order.payment.get_method_display }} - {{ order.payment.get_status_display }}</p>
+    {% endif %}
+</section>
+
+<section class="content-box">
+    <h2>History</h2>
+    <ul>
+        {% for h in history %}
+        <li>{{ h.get_status_display }}: {{ h.changed_at|date:"d M Y, H:i" }}{% if h.changed_by %} (by {{ h.changed_by.username }}){% endif %}</li>
+        {% endfor %}
+    </ul>
+</section>
+{% endblock %}

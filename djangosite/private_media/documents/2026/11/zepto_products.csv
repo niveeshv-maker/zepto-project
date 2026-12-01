@@ -1,0 +1,11 @@
+Name,Category,Price,Unit,Stock,Availability
+Apple,Fruits,120.00,kg,25,In Stock
+Banana,Fruits,40.00,dozen,30,In Stock
+Bread,Snacks,45.00,,8,Limited Stock
+Chips,Snacks,20.00,,0,Out of Stock
+Curd,Dairy Products,35.00,,40,In Stock
+Milk,Dairy Products,60.00,,50,In Stock
+Orange Juice,Beverages,95.00,litre,15,In Stock
+Paneer,Dairy Products,90.00,,20,In Stock
+Potato,Vegetables,25.00,kg,80,In Stock
+Tomato,Vegetables,30.00,kg,60,In Stock
